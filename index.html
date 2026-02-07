@@ -1,0 +1,1828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JetFyX — One Platform. Complete Infrastructure. Zero Friction.</title>
+  <meta name="description" content="JetFyX provides unified, enterprise-grade brokerage technology infrastructure (not a broker): multi-asset platform, liquidity, CRM, risk, compliance tooling, and APIs." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* White-first system */
+      --w:#FFFFFF;
+      --w2:#FEFEFE;
+      --g0:#F8FAFC;
+      --g1:#F1F5F9;
+      --stone:#F5F5F4;
+      --stone2:#E7E5E4;
+      --border:#E2E8F0;
+      --border2:#CBD5E1;
+
+      --char:#2D2D2D;
+      --char2:#1F1F1F;
+      --slate:#64748B;
+      --slate2:#475569;
+      --steel:#94A3B8;
+
+      /* Accents */
+      --red:#DC2626;
+      --red2:#EF4444;
+      --redLite:#F87171;
+      --redLite2:#FCA5A5;
+      --crimson:#B91C1C;
+      --crimson2:#991B1B;
+
+      --green:#10B981;
+      --green2:#34D399;
+      --blue:#3B82F6;
+      --blue2:#60A5FA;
+      --amber:#F59E0B;
+
+      --shadow: 0 18px 60px rgba(2,6,23,.10);
+      --shadow2: 0 10px 26px rgba(2,6,23,.08);
+      --shadowRed: 0 16px 40px rgba(220,38,38,.18);
+      --shadowBlue: 0 16px 40px rgba(59,130,246,.14);
+
+      --r12:12px;
+      --r18:18px;
+      --r26:26px;
+      --max: 1260px;
+      --ease: cubic-bezier(.2,.9,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--char2);
+      background:
+        radial-gradient(900px 520px at 18% 0%, rgba(220,38,38,.08), transparent 60%),
+        radial-gradient(900px 520px at 85% 0%, rgba(59,130,246,.06), transparent 60%),
+        linear-gradient(180deg, var(--w), var(--w));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{width:min(var(--max), calc(100% - 44px)); margin-inline:auto}
+
+    /* subtle paper grain */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 12% 25%, rgba(0,0,0,.03), transparent 55%),
+        radial-gradient(circle at 88% 10%, rgba(0,0,0,.028), transparent 55%),
+        radial-gradient(circle at 65% 90%, rgba(0,0,0,.022), transparent 55%);
+      opacity:.20;
+      mix-blend-mode:multiply;
+      z-index:-1;
+    }
+
+    /* top progress bar */
+    .topProgress{
+      position:fixed; top:0; left:0;
+      height:3px;
+      width: var(--prog, 0%);
+      background: linear-gradient(90deg, var(--red), var(--redLite2));
+      z-index: 999;
+      box-shadow: 0 10px 22px rgba(220,38,38,.18);
+    }
+
+    /* ---------- NAV ---------- */
+    header{
+      position:sticky; top:0; z-index:80;
+      background: rgba(255,255,255,.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226,232,240,.75);
+      transition: box-shadow .22s var(--ease), padding .22s var(--ease);
+    }
+    header.scrolled{box-shadow: 0 10px 22px rgba(2,6,23,.06)}
+
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px;
+      padding: 14px 0;
+    }
+
+    .brand{display:flex; align-items:center; gap:12px; min-width: 250px}
+    .mark{
+      width:40px; height:40px; border-radius: 14px;
+      background:
+        radial-gradient(12px 12px at 28% 30%, rgba(255,255,255,.9), transparent 60%),
+        linear-gradient(135deg, rgba(220,38,38,1), rgba(153,27,27,1));
+      border: 1px solid rgba(226,232,240,1);
+      box-shadow: 0 16px 38px rgba(220,38,38,.16);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.50), transparent);
+      transform: translateX(-60%);
+      animation: sweep 8.2s linear infinite;
+      opacity:.60;
+    }
+    @keyframes sweep{to{transform: translateX(60%)}}
+
+    .brandTitle{display:flex; flex-direction:column; gap:2px}
+    .brandTitle .n{font-family: Space Grotesk, Inter, sans-serif; font-weight: 700; letter-spacing:.02em; color: var(--char2)}
+    .brandTitle .t{font-size: 12px; color: rgba(71,85,105,.86)}
+
+    nav{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; align-items:center}
+    nav a{
+      font-size: 12.8px;
+      color: rgba(31,31,31,.90);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      position:relative;
+      transition: background .15s var(--ease), border-color .15s var(--ease);
+    }
+    nav a:hover{background: rgba(248,250,252,1); border-color: rgba(226,232,240,1)}
+    nav a::after{
+      content:"";
+      position:absolute;
+      left: 12px; right: 12px; bottom: 6px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(220,38,38,.92), transparent);
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity .2s var(--ease), transform .2s var(--ease);
+    }
+    nav a:hover::after{opacity:.9; transform: translateY(0)}
+
+    .utils{display:flex; gap:10px; align-items:center; justify-content:flex-end; min-width: 330px}
+
+    .iconBtn{
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.92);
+      display:grid; place-items:center;
+      box-shadow: var(--shadow2);
+      cursor:pointer;
+      transition: transform .15s var(--ease);
+    }
+    .iconBtn:hover{transform: translateY(-1px)}
+    .iconBtn svg{width:18px; height:18px; stroke: rgba(31,31,31,.88); stroke-width:2.3; fill:none; stroke-linecap:round; stroke-linejoin:round}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.92);
+      color: rgba(31,31,31,.92);
+      font-size: 13px;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .15s var(--ease), box-shadow .15s var(--ease), border-color .15s var(--ease);
+      white-space:nowrap;
+      position:relative;
+      overflow:hidden;
+    }
+    .btn:hover{transform: translateY(-1px); box-shadow: var(--shadow2); border-color: rgba(203,213,225,1)}
+
+    .btnRed{
+      background: linear-gradient(135deg, rgba(220,38,38,1), rgba(185,28,28,1));
+      border-color: rgba(220,38,38,.25);
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 16px 40px rgba(220,38,38,.18);
+    }
+    .btnRed:hover{box-shadow: var(--shadowRed)}
+
+    .btnOutlineRed{
+      border-color: rgba(220,38,38,.35);
+      color: rgba(220,38,38,1);
+      background: rgba(255,255,255,.92);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero{
+      position:relative;
+      padding: 56px 0 0;
+      background: linear-gradient(180deg, var(--w), var(--g0));
+      overflow:hidden;
+      border-bottom: 1px solid rgba(226,232,240,.75);
+    }
+
+    .heroInner{
+      display:grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap:22px;
+      align-items:stretch;
+      padding-bottom: 28px;
+    }
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(248,250,252,1);
+      border: 1px solid rgba(226,232,240,1);
+      color: rgba(71,85,105,.92);
+      font-size: 12.5px;
+      letter-spacing:.05em;
+      text-transform: uppercase;
+      position:relative;
+      overflow:hidden;
+    }
+    .kicker::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: linear-gradient(90deg, transparent, rgba(220,38,38,.10), transparent);
+      transform: translateX(-60%);
+      animation: sweep2 8.0s linear infinite;
+      opacity:.75;
+    }
+    @keyframes sweep2{to{transform: translateX(60%)}}
+    .dot{width:8px; height:8px; border-radius:50%; background: var(--red); box-shadow: 0 0 0 4px rgba(220,38,38,.12)}
+
+    h1{
+      margin: 14px 0 10px;
+      font-family: Space Grotesk, Inter, sans-serif;
+      font-size: 58px;
+      line-height: 1.02;
+      letter-spacing:-.03em;
+      color: var(--char2);
+    }
+
+    .sub{
+      margin:0;
+      color: rgba(71,85,105,.94);
+      font-size: 16px;
+      line-height: 1.85;
+      max-width: 78ch;
+    }
+
+    .note{
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: rgba(100,116,139,.92);
+      line-height: 1.7;
+      border-left: 3px solid rgba(220,38,38,.45);
+      padding-left: 10px;
+    }
+
+    .heroCtas{margin-top: 16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+    .statusGlass{
+      margin-top: 18px;
+      border-radius: var(--r18);
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.70);
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(10px);
+      padding: 14px;
+    }
+
+    .statusRow{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+
+    .metric{
+      border-radius: 16px;
+      border: 1px solid rgba(231,229,228,1);
+      background: rgba(245,245,244,.85);
+      box-shadow: 0 10px 20px rgba(2,6,23,.06);
+      padding: 12px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .metric b{display:block; font-family: JetBrains Mono, ui-monospace; color: var(--char2); font-size: 13px}
+    .metric span{display:block; margin-top: 6px; color: rgba(71,85,105,.92); font-size: 12px; line-height:1.5}
+
+    .pulseDot{
+      display:inline-block; width:8px; height:8px; border-radius:50%; background: var(--green);
+      box-shadow: 0 0 0 4px rgba(16,185,129,.14);
+      margin-right: 8px;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{transform: scale(1)}50%{transform: scale(1.25)}}
+
+    /* tiny load chart */
+    .spark{
+      width: 100%; height: 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.92);
+      margin-top: 10px;
+      overflow:hidden;
+    }
+    .spark canvas{width:100%; height:100%; display:block}
+
+    /* Hero right: trading UI + ecosystem */
+    .heroVisual{
+      border-radius: var(--r26);
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.92);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 560px;
+    }
+
+    .heroVisual::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 320px at 25% 20%, rgba(220,38,38,.14), transparent 60%);
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    .visualInner{position:relative; padding: 18px}
+
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(248,250,252,1);
+      color: rgba(71,85,105,.92);
+      font-size: 12px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+      white-space:nowrap;
+    }
+
+    .tabsTop{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center}
+
+    .uiGrid{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+
+    .uiPanel{
+      border-radius: 18px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 10px 22px rgba(2,6,23,.06);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .uiTop{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(226,232,240,1);
+      background: rgba(248,250,252,1);
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      color: rgba(71,85,105,.92);
+      font-size: 12px;
+    }
+
+    .uiTop .lights{display:flex; gap:6px}
+    .uiTop .lights i{width:10px; height:10px; border-radius:50%; display:block}
+    .uiTop .lights i:nth-child(1){background:#ff5f57}
+    .uiTop .lights i:nth-child(2){background:#febc2e}
+    .uiTop .lights i:nth-child(3){background:#28c840}
+
+    .chartWrap{height: 280px}
+    #chartCanvas{width:100%; height:100%; display:block}
+
+    .bookWrap{padding: 12px; font-family: JetBrains Mono; font-size: 12px; color: rgba(31,31,31,.92)}
+    .ladder{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+    .ladder .hdr{font-size: 11px; color: rgba(100,116,139,.92)}
+    .row{display:flex; justify-content:space-between; gap:10px; padding: 4px 0}
+    .bid{color: rgba(16,185,129,1)}
+    .ask{color: rgba(220,38,38,1)}
+
+    .execBar{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(226,232,240,1);
+      display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+    }
+
+    .execPill{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(248,250,252,1);
+      font-family: JetBrains Mono;
+      font-size: 12px;
+      color: rgba(31,31,31,.92);
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .execPill .ms{color: rgba(220,38,38,1); font-weight:800}
+
+    /* Section system */
+    section{padding: 78px 0}
+
+    /* Platform section background redesign (stylish, jet-themed) */
+    .platformSection{
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(900px 520px at 20% 15%, rgba(220,38,38,.08), transparent 60%),
+        radial-gradient(900px 520px at 80% 10%, rgba(59,130,246,.07), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,1), rgba(248,250,252,1));
+      border-top: 1px solid rgba(226,232,240,1);
+      border-bottom: 1px solid rgba(226,232,240,1);
+    }
+
+    .platformSection::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background-image:
+        linear-gradient(rgba(148,163,184,.20) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.16) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity:.10;
+      mask-image: radial-gradient(760px 520px at 30% 15%, rgba(0,0,0,1), transparent 70%);
+      pointer-events:none;
+    }
+
+    .platformSection::after{
+      content:"";
+      position:absolute;
+      left:-20%; top:-40%;
+      width: 160%; height: 220%;
+      background:
+        radial-gradient(520px 240px at 20% 30%, rgba(220,38,38,.10), transparent 60%),
+        radial-gradient(520px 240px at 70% 25%, rgba(59,130,246,.10), transparent 60%),
+        linear-gradient(90deg, transparent, rgba(220,38,38,.06), transparent);
+      transform: rotate(-10deg);
+      opacity:.65;
+      filter: blur(2px);
+      pointer-events:none;
+    }
+
+    .platformSection .accentBar{background: linear-gradient(90deg, rgba(59,130,246,1), rgba(220,38,38,1), rgba(252,165,165,1));}
+    .platformSection > .container{position:relative; z-index:1}
+
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:18px; margin-bottom: 18px;
+    }
+
+    .sectionHead h2{margin:0; font-family: Space Grotesk, Inter, sans-serif; font-size: 34px; letter-spacing:-.02em; color: var(--char2)}
+    .sectionHead p{margin:10px 0 0; max-width: 86ch; color: rgba(71,85,105,.94); font-size: 15px; line-height: 1.85}
+
+    .accentBar{height:4px; width:96px; border-radius:999px; background: linear-gradient(90deg, var(--red), var(--redLite2)); margin-top: 12px}
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap: 18px}
+    .grid2{display:grid; grid-template-columns: repeat(2, 1fr); gap: 18px}
+
+    .card{
+      border-radius: var(--r18);
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.94);
+      box-shadow: var(--shadow2);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+      transform-style: preserve-3d;
+      transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+      will-change: transform;
+    }
+    .card:hover{transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(220,38,38,.22)}
+
+    .label{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(220,38,38,.92);
+      margin-bottom: 10px;
+    }
+    .icon{width: 20px; height: 20px; stroke: rgba(220,38,38,1); stroke-width: 2.5; fill:none; stroke-linecap:round; stroke-linejoin:round}
+
+    .card h3{margin:0 0 10px; font-size: 18px; color: var(--char2)}
+    .card p{margin:0; color: rgba(71,85,105,.94); font-size: 14.5px; line-height:1.8}
+    .card ul{margin: 12px 0 0; padding-left: 18px; color: rgba(71,85,105,.94); font-size: 14px; line-height:1.85}
+    .card li::marker{color: rgba(220,38,38,.75)}
+
+    /* Comparison visualization: chaos vs harmony */
+    .compare{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    .viz{
+      border-radius: var(--r26);
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.94);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+      min-height: 280px;
+      display:grid;
+      grid-template-rows: 52px 1fr;
+    }
+    .viz.muted{background: rgba(245,245,244,.92)}
+    .vizTop{padding: 14px 16px; border-bottom: 1px solid rgba(226,232,240,1); display:flex; justify-content:space-between; align-items:center; gap:10px}
+    .vizTop b{font-family: Space Grotesk; letter-spacing:.01em}
+    .viz canvas{width:100%; height:100%; display:block}
+
+    /* Execution journey */
+    .journey{
+      border-radius: var(--r26);
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.94);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .journeyTop{padding: 14px 16px; border-bottom: 1px solid rgba(226,232,240,1); background: rgba(248,250,252,1); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+
+    .steps{display:grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 16px}
+    .step{
+      border-radius: 16px;
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.96);
+      padding: 12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .step b{display:block; font-family: JetBrains Mono; font-size: 12px; color: rgba(31,31,31,.92)}
+    .step span{display:block; margin-top: 6px; font-size: 12px; color: rgba(71,85,105,.92); line-height:1.5}
+
+    .timeline{
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(226,232,240,1);
+      margin: 0 16px 16px;
+      overflow:hidden;
+    }
+    .timeline .fill{
+      height:100%;
+      width: var(--tfill, 0%);
+      background: linear-gradient(90deg, var(--red), var(--redLite2));
+      transition: width .25s var(--ease);
+    }
+
+    /* API playground typing */
+    .code{
+      border-radius: var(--r26);
+      border: 1px solid rgba(226,232,240,1);
+      background: rgba(248,250,252,1);
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+    .codeTop{display:flex; justify-content:space-between; align-items:center; gap:10px; padding: 10px 12px; border-bottom: 1px solid rgba(226,232,240,1); background: rgba(255,255,255,.90); color: rgba(71,85,105,.92); font-size: 12px}
+    pre{
+      margin:0;
+      padding: 14px;
+      font-family: JetBrains Mono, ui-monospace;
+      font-size: 12px;
+      line-height: 1.75;
+      color: rgba(31,31,31,.92);
+      overflow:auto;
+    }
+
+    .console{
+      border-top: 1px solid rgba(226,232,240,1);
+      background: rgba(255,255,255,.92);
+      padding: 12px;
+      font-family: JetBrains Mono;
+      font-size: 12px;
+      color: rgba(31,31,31,.92);
+      min-height: 64px;
+    }
+
+    /* Contact */
+    .contactSplit{display:grid; grid-template-columns: 1fr 1fr; gap: 18px}
+    label{font-size: 12px; color: rgba(71,85,105,.92)}
+    input, textarea, select{
+      width:100%; padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(203,213,225,1);
+      background: rgba(255,255,255,.96);
+      color: rgba(31,31,31,.92);
+      outline:none;
+      font-size: 13.5px;
+    }
+    input:focus, textarea:focus, select:focus{border-color: rgba(220,38,38,.55); box-shadow: 0 0 0 4px rgba(220,38,38,.12)}
+    textarea{min-height: 120px; resize: vertical}
+    .field{display:flex; flex-direction:column; gap:8px; margin-bottom: 12px}
+    .hint{color: rgba(100,116,139,.90); font-size: 12px; line-height: 1.6}
+
+    /* Reveal */
+    .reveal{opacity:0; transform: translateY(12px); transition: opacity .8s var(--ease), transform .8s var(--ease)}
+    .reveal.in{opacity:1; transform: translateY(0)}
+
+    /* Tilt */
+    .tilt{will-change: transform}
+
+    /* Footer */
+    footer{background: rgba(245,245,244,1); border-top: 1px solid rgba(226,232,240,1)}
+    .foot{padding: 34px 0; display:grid; grid-template-columns: 1.2fr .8fr .8fr .8fr .8fr; gap: 16px}
+    .foot h4{margin:0 0 10px; font-size: 13px; letter-spacing:.08em; text-transform:uppercase; color: rgba(31,31,31,.86)}
+    .foot a{display:block; color: rgba(31,31,31,.82); font-size: 13px; padding: 6px 0}
+    .foot a:hover{color: rgba(220,38,38,1)}
+    .newsletter{display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px}
+    .newsletter input{flex:1; min-width: 180px}
+    .legal{padding: 14px 0 30px; color: rgba(71,85,105,.88); font-size: 12px; line-height:1.6; border-top: 1px solid rgba(226,232,240,1)}
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      nav{display:none}
+      .utils{min-width:auto}
+      .heroInner{grid-template-columns: 1fr}
+      h1{font-size: 46px}
+      .statusRow{grid-template-columns: 1fr 1fr}
+      .uiGrid{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .grid2{grid-template-columns: 1fr}
+      .compare{grid-template-columns: 1fr}
+      .steps{grid-template-columns: 1fr}
+      .contactSplit{grid-template-columns: 1fr}
+      .foot{grid-template-columns: 1fr 1fr}
+    }
+    @media (max-width: 560px){
+      h1{font-size: 38px}
+      .statusRow{grid-template-columns: 1fr}
+      .utils .btn{display:none}
+      .foot{grid-template-columns: 1fr}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto !important; transition:none !important; animation:none !important}
+      .pulseDot{animation:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topProgress" aria-hidden="true"></div>
+
+  <header id="hdr">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="JetFyX home">
+        <div class="mark" aria-hidden="true"></div>
+        <div class="brandTitle">
+          <div class="n">JetFyX</div>
+          <div class="t">Unified broker technology infrastructure (not a broker)</div>
+        </div>
+      </a>
+
+      <nav aria-label="Primary">
+        <a href="#platform">Platform</a>
+        <a href="#technology">Technology</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#liquidity">Liquidity</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#resources">Resources</a>
+        <a href="#partners">Partners</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="utils">
+        <button class="iconBtn" title="Search" aria-label="Search" onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 0-15a7.5 7.5 0 0 1 0 15Z"/><path d="M16.5 16.5L21 21"/></svg>
+        </button>
+        <a class="btn" href="#" onclick="return false">Client Login</a>
+        <a class="btn" href="#platform">System Status</a>
+        <a class="btn btnRed" href="#contact">Request Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container heroInner">
+      <section class="reveal">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> Next‑generation unified brokerage infrastructure</div>
+        <h1>One Platform. Complete Infrastructure. Zero Friction.</h1>
+        <p class="sub">Launch and scale a fully branded <b>multi‑asset brokerage</b> with enterprise‑grade technology—built for speed, unified by design.</p>
+        <div class="note"><b>JetFyX is NOT a broker.</b> JetFyX provides technology infrastructure to brokerages. Licensing and regulatory obligations remain the broker’s responsibility.</div>
+
+        <div class="heroCtas">
+          <a class="btn btnRed" href="#contact">Request Demo</a>
+          <a class="btn btnOutlineRed" href="#technology">View Technology Stack</a>
+          <span style="color: rgba(100,116,139,.92); font-size: 13px">See it live in ~30 minutes (demo).</span>
+        </div>
+
+        <div class="statusGlass" aria-label="Live platform status">
+          <div class="statusRow">
+            <div class="metric">
+              <b><span class="pulseDot" aria-hidden="true"></span><span id="st_live">LIVE</span></b>
+              <span>Platform Status</span>
+            </div>
+            <div class="metric">
+              <b><span id="st_latency">8</span>ms</b>
+              <span>Latency (updates)</span>
+            </div>
+            <div class="metric">
+              <b><span id="st_orders">2,847</span></b>
+              <span>Active orders (demo)</span>
+            </div>
+            <div class="metric">
+              <b><span id="st_brokers">150+</span></b>
+              <span>Global brokers</span>
+            </div>
+          </div>
+          <div class="spark" aria-label="System load sparkline"><canvas id="spark"></canvas></div>
+        </div>
+      </section>
+
+      <aside class="heroVisual reveal" aria-label="Trading visuals and unified ecosystem">
+        <div class="visualInner">
+          <div class="tabsTop">
+            <div class="badge">Live Trading Visuals</div>
+            <div class="badge">Unified Infrastructure</div>
+          </div>
+
+          <div class="uiGrid">
+            <div class="uiPanel" aria-label="Trading chart">
+              <div class="uiTop"><span><b>JetFyX Trader</b> • EURUSD • 5m</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+              <div class="chartWrap"><canvas id="chartCanvas"></canvas></div>
+              <div class="execBar">
+                <div class="execPill">Exec: <span class="ms" id="execMs">8ms</span></div>
+                <div class="execPill">Orders/sec: <span class="ms" id="ops">1247</span></div>
+                <button class="btn btnRed" style="padding:10px 12px" onclick="triggerExecution()">Place Order (demo)</button>
+              </div>
+            </div>
+
+            <div class="uiPanel" aria-label="Order book">
+              <div class="uiTop"><span><b>Order Book</b> • Depth</span><span style="font-family:JetBrains Mono; font-size:12px; color: rgba(71,85,105,.92)">Spread: <span id="spread">0.2</span>p</span></div>
+              <div class="bookWrap">
+                <div class="ladder">
+                  <div>
+                    <div class="hdr">BID</div>
+                    <div id="bids"></div>
+                  </div>
+                  <div>
+                    <div class="hdr">ASK</div>
+                    <div id="asks"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="execBar" style="border-top: 1px solid rgba(226,232,240,1)">
+                <div class="execPill">Match: <span class="ms" id="match">OK</span></div>
+                <div class="execPill">Fill rate: <span class="ms">99.9%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uiPanel" style="margin-top:12px" aria-label="Ecosystem visualization">
+            <div class="uiTop"><span><b>Ecosystem Sync</b> • Core ↔ Modules</span><span style="color: rgba(100,116,139,.92)">hover-like motion (parallax)</span></div>
+            <div style="height: 210px; position:relative">
+              <canvas id="ecoCanvas" style="position:absolute; inset:0; width:100%; height:100%; display:block"></canvas>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section id="platform" class="platformSection">
+    <div class="container">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Platform Overview</h2>
+          <div class="accentBar" aria-hidden="true"></div>
+          <p><b>Everything a broker needs. Nothing they don’t.</b> We replace integration chaos with a unified control plane and real-time synchronization.</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="viz muted reveal" aria-label="Traditional chaos visualization">
+          <div class="vizTop"><b>Traditional broker tech (chaos)</b><span style="color: rgba(248,113,113,1); font-weight:800">×</span></div>
+          <canvas id="chaos"></canvas>
+        </div>
+
+        <div class="viz reveal" aria-label="JetFyX harmony visualization" style="border-color: rgba(220,38,38,.20)">
+          <div class="vizTop"><b>JetFyX unified stack (harmony)</b><span style="color: rgba(16,185,129,1); font-weight:800">✓</span></div>
+          <canvas id="harmony"></canvas>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" class="callout reveal">
+        <b>Instant sync demo:</b> change CRM KYC status → client permissions update in platform immediately. Adjust risk limits → enforced across admin + trader UI.
+      </div>
+
+      <div style="margin-top:18px" class="grid3">
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6"/><path d="M4 18H20"/><path d="M7 14l3-3 3 2 5-6"/></svg> Multi‑asset</div>
+          <h3>Trade everything</h3>
+          <p>Forex, CFDs, indices, metals, crypto, stocks (CFD). Add assets as your business grows.</p>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4Z"/><path d="M9 12.2l2 2.1 4-4.6"/></svg> Security</div>
+          <h3>Built secure</h3>
+          <p>RBAC, audit trails, encryption, and operational controls—enterprise posture by default.</p>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="M7 8h10"/><path d="M9 16h6"/></svg> Unified ops</div>
+          <h3>One dashboard</h3>
+          <p>Reduce overhead: one config, one telemetry plane, one source of truth.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="technology" style="background: linear-gradient(180deg, var(--stone), var(--w)); border-top: 1px solid rgba(226,232,240,1); border-bottom: 1px solid rgba(226,232,240,1)">
+    <div class="container">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Complete Technology Stack</h2>
+          <div class="accentBar" aria-hidden="true"></div>
+          <p>Each module is designed to integrate (not “connect”). Hover cards to see red-tinted depth; watch animated icons for context.</p>
+        </div>
+        <a class="btn btnRed" href="#contact">Book Demo</a>
+      </div>
+
+      <div class="grid3">
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8"/><path d="M10 20V4"/><path d="M16 20v-9"/><path d="M22 20H2"/></svg> Risk & Admin</div>
+          <h3>Real‑time exposure & control</h3>
+          <p>Exposure heatmaps, hedging triggers, markup engine, group management, reporting.</p>
+          <ul>
+            <li>A‑Book/B‑Book routing</li>
+            <li>Leverage + symbol controls</li>
+            <li>Live P&amp;L tracking</li>
+          </ul>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2"/><path d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0Z"/></svg> Liquidity</div>
+          <h3>Aggregation & routing</h3>
+          <p>Tier‑1 aggregation, smart routing, market depth, bridge options for legacy integrations.</p>
+          <ul>
+            <li>&lt;10ms target execution latency</li>
+            <li>Configurable slippage controls</li>
+            <li>Streaming & DOM</li>
+          </ul>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 12h10"/><path d="M4 16h16"/></svg> CRM</div>
+          <h3>Lifecycle + KYC + payments</h3>
+          <p>Lead → KYC → deposit → trading → retention, IB management, support tools.</p>
+          <ul>
+            <li>KYC/AML workflows</li>
+            <li>Payment gateways</li>
+            <li>IB commissions</li>
+          </ul>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8"/><path d="M8 12h6"/><path d="M8 16h8"/><path d="M4 6h16v12H4z"/></svg> APIs</div>
+          <h3>REST + WebSocket</h3>
+          <p>Trading endpoints, real-time feeds, reporting APIs, admin APIs. Docs-first posture.</p>
+          <ul>
+            <li>Real-time market data</li>
+            <li>Account management</li>
+            <li>Reporting & analytics</li>
+          </ul>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3 9-7 10-4-1-7-5-7-10V6l7-4Z"/><path d="M9 12.2l2 2.1 4-4.6"/></svg> Compliance</div>
+          <h3>Auditability by default</h3>
+          <p>Audit trails, reporting workflows, RBAC, and controls to support regulatory operations.</p>
+          <ul>
+            <li>Audit logs + exports</li>
+            <li>Role-based access</li>
+            <li>Monitoring and alerts</li>
+          </ul>
+        </article>
+        <article class="card reveal tilt">
+          <div class="label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg> White Label</div>
+          <h3>Your brand, everywhere</h3>
+          <p>Web/desktop/mobile, portals, communications, and reports—your identity, our infrastructure.</p>
+          <ul>
+            <li>Brandable UI layers</li>
+            <li>Custom domains</li>
+            <li>Branded comms</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="liquidity">
+    <div class="container">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Order Execution Journey (Vivid Demo)</h2>
+          <div class="accentBar" aria-hidden="true"></div>
+          <p>A fast, memorable execution flow: order → routing → price discovery → execution → confirmation. (Looping demo.)</p>
+        </div>
+        <button class="btn btnOutlineRed" onclick="toggleJourney()">Play/Pause</button>
+      </div>
+
+      <div class="journey reveal" aria-label="Execution journey">
+        <div class="journeyTop">
+          <div class="badge">Execution</div>
+          <div style="font-family: JetBrains Mono; font-size: 12px; color: rgba(71,85,105,.92)">
+            Total time: <b style="color: rgba(220,38,38,1)"><span id="journeyMs">10</span>ms</b>
+          </div>
+        </div>
+        <div class="timeline" aria-hidden="true"><div class="fill" id="tfill"></div></div>
+        <div class="steps" role="list">
+          <div class="step" role="listitem"><b>1) Order</b><span id="s1">Placement</span></div>
+          <div class="step" role="listitem"><b>2) Routing</b><span id="s2">Smart path</span></div>
+          <div class="step" role="listitem"><b>3) Quotes</b><span id="s3">Best price</span></div>
+          <div class="step" role="listitem"><b>4) Fill</b><span id="s4">Match</span></div>
+          <div class="step" role="listitem"><b>5) Confirm</b><span id="s5">Done</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" style="background: linear-gradient(180deg, var(--stone), var(--w)); border-top: 1px solid rgba(226,232,240,1)">
+    <div class="container">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Live API Playground (Animated)</h2>
+          <div class="accentBar" aria-hidden="true"></div>
+          <p>Typing animation demonstrates WebSocket streaming + risk update. Output console updates in sync.</p>
+        </div>
+        <button class="btn btnRed" onclick="restartTyping()">Replay</button>
+      </div>
+
+      <div class="code reveal">
+        <div class="codeTop"><div>API Preview • JavaScript</div><div style="color: rgba(16,185,129,1)">●</div></div>
+        <pre id="codeArea"></pre>
+        <div class="console" id="console"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners">
+    <div class="container">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Partners & Integrations</h2>
+          <div class="accentBar" aria-hidden="true"></div>
+          <p>Pre-integrated rails (placeholders): liquidity providers, payments, KYC/AML vendors, integrators.</p>
+        </div>
+        <a class="btn btnOutlineRed" href="#contact">Partnership Opportunities</a>
+      </div>
+
+      <div class="grid3">
+        <div class="card reveal"><div class="label">Liquidity</div><h3>Tier‑1 sources</h3><p>Aggregation and routing layer with monitoring.</p></div>
+        <div class="card reveal"><div class="label">Payments</div><h3>Gateways</h3><p>Deposits/withdrawals integration patterns.</p></div>
+        <div class="card reveal"><div class="label">KYC/AML</div><h3>Verification</h3><p>Workflows, audit trails, and reporting support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: linear-gradient(180deg, var(--w), var(--g0)); border-top: 1px solid rgba(226,232,240,1)">
+    <div class="container">
+      <div class="sectionHead reveal">
+        <div>
+          <h2>Contact</h2>
+          <div class="accentBar" aria-hidden="true"></div>
+          <p>We respond within 24 hours. JetFyX provides technology (not brokerage services).</p>
+        </div>
+      </div>
+
+      <div class="contactSplit">
+        <div class="card reveal">
+          <div class="label">Direct</div>
+          <p style="margin:0; color: rgba(71,85,105,.94); line-height:1.85">
+            <b>Sales:</b> sales@jetfyx.com • +XX‑XXXX‑XXXXXX<br/>
+            <b>Support:</b> support@jetfyx.com • 24/7 portal<br/>
+            <b>Partners:</b> partners@jetfyx.com<br/>
+            <b>General:</b> info@jetfyx.com
+          </p>
+          <div class="hint" style="margin-top:12px">JetFyX provides tooling to support compliance workflows. Licensing and obligations are the broker’s responsibility.</div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn btnRed" href="#" onclick="return false">Book Demo</a>
+            <a class="btn btnOutlineRed" href="#" onclick="return false">Download Deck</a>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="label">Request demo</div>
+          <form onsubmit="return demoMock(event)">
+            <div class="field">
+              <label for="iam">I'm a</label>
+              <select id="iam">
+                <option>New Broker</option>
+                <option>Existing Broker</option>
+                <option>Prop Firm</option>
+                <option>Introducing Broker (IB)</option>
+                <option>Technology Partner</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="msg">Requirements</label>
+              <textarea id="msg" required placeholder="Assets, regions, timeline, current stack, integrations needed…"></textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+              <button class="btn btnRed" type="submit">Submit Request</button>
+              <span id="demoStatus" class="hint"></span>
+            </div>
+            <div class="hint" style="margin-top:10px">No spam. Clear next steps.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom: 10px">
+          <div class="mark" style="width:34px; height:34px; border-radius: 12px" aria-hidden="true"></div>
+          <div>
+            <div style="font-family: Space Grotesk, Inter, sans-serif; font-weight: 700">JetFyX</div>
+            <div style="color: rgba(71,85,105,.90); font-size: 12px">Powered by innovation. Built for scale.</div>
+          </div>
+        </div>
+        <div style="color: rgba(71,85,105,.94); line-height:1.7">
+          Unified brokerage infrastructure: trading, liquidity, CRM, risk, compliance tooling, and APIs.
+        </div>
+        <div class="newsletter">
+          <input placeholder="Trading Technology Insights (email)" aria-label="Newsletter email" />
+          <button class="btn btnRed" onclick="return false">Subscribe</button>
+        </div>
+        <div style="margin-top:12px; font-family: JetBrains Mono; font-size: 12px; color: rgba(71,85,105,.92)">
+          Platform Status: <span class="pulseDot" aria-hidden="true"></span><b>LIVE</b>
+        </div>
+      </div>
+
+      <div>
+        <h4>Platform</h4>
+        <a href="#technology">Trading Platform</a>
+        <a href="#liquidity">Liquidity</a>
+        <a href="#technology">CRM</a>
+        <a href="#platform">Risk & Admin</a>
+        <a href="#resources">APIs</a>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <a href="#solutions">New Brokers</a>
+        <a href="#solutions">Existing Brokers</a>
+        <a href="#solutions">Prop Firms</a>
+        <a href="#solutions">IBs</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#partners">Partners</a>
+        <a href="#" onclick="return false">Careers</a>
+        <a href="#" onclick="return false">Press</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#" onclick="return false">Terms</a>
+        <a href="#" onclick="return false">Privacy</a>
+        <a href="#" onclick="return false">SLA</a>
+        <a href="#" onclick="return false">Disclaimer</a>
+      </div>
+    </div>
+
+    <div class="container legal">
+      <div>© <span id="y"></span> JetFyX. This is a redesign mock.</div>
+      <div style="margin-top:6px">JetFyX is a technology provider. We do not operate as a broker or offer trading services to end users. Licensing and compliance are the responsibility of broker clients.</div>
+    </div>
+  </footer>
+
+  <script>
+    // --------- utilities ---------
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // header shadow + progress
+    (function(){
+      const hdr = document.getElementById('hdr');
+      const on = ()=>{
+        if(scrollY > 6) hdr.classList.add('scrolled'); else hdr.classList.remove('scrolled');
+        const h = document.documentElement;
+        const max = (h.scrollHeight - innerHeight) || 1;
+        const p = Math.max(0, Math.min(1, scrollY / max));
+        document.documentElement.style.setProperty('--prog', (p*100).toFixed(2) + '%');
+      };
+      addEventListener('scroll', on, {passive:true});
+      on();
+    })();
+
+    // scroll reveal
+    (function(){
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+      }, {threshold: .12});
+      els.forEach(el=>io.observe(el));
+    })();
+
+    // tilt micro-interaction
+    (function(){
+      if(rm) return;
+      const cards = document.querySelectorAll('.tilt');
+      cards.forEach(card=>{
+        card.addEventListener('mousemove', (e)=>{
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          const rx = (py - 0.5) * -5;
+          const ry = (px - 0.5) * 6;
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+        }, {passive:true});
+        card.addEventListener('mouseleave', ()=>{card.style.transform = ''});
+      });
+    })();
+
+    // --------- status updates ---------
+    (function(){
+      const latency = document.getElementById('st_latency');
+      const orders = document.getElementById('st_orders');
+      const execMs = document.getElementById('execMs');
+      const ops = document.getElementById('ops');
+      const spread = document.getElementById('spread');
+
+      let ord = 2847;
+      let t = 0;
+
+      function tick(){
+        t += 1;
+        // latency 6..12ms
+        const l = 6 + Math.floor(Math.random()*7);
+        latency.textContent = String(l);
+        execMs.textContent = String(l);
+
+        // active orders drift
+        ord += (Math.random() < .55 ? 1 : -1) * (1 + Math.floor(Math.random()*6));
+        ord = Math.max(1900, Math.min(5200, ord));
+        orders.textContent = ord.toLocaleString('en-US');
+
+        // orders/sec
+        const o = 980 + Math.floor(Math.random()*520);
+        ops.textContent = String(o);
+
+        // spread
+        spread.textContent = (0.1 + Math.random()*0.4).toFixed(1);
+      }
+      setInterval(tick, 900);
+      tick();
+    })();
+
+    // --------- sparkline ---------
+    (function(){
+      const c = document.getElementById('spark');
+      const ctx = c.getContext('2d');
+      let W=0,H=0,DPR=Math.min(2, devicePixelRatio||1);
+      let data = Array.from({length: 40}, ()=>0.4 + Math.random()*0.25);
+
+      function resize(){
+        const r = c.getBoundingClientRect();
+        W = Math.max(1, Math.floor(r.width));
+        H = Math.max(1, Math.floor(r.height));
+        c.width = Math.floor(W*DPR);
+        c.height = Math.floor(H*DPR);
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      new ResizeObserver(resize).observe(c);
+      resize();
+
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle = 'rgba(248,250,252,1)';
+        ctx.fillRect(0,0,W,H);
+        // grid line
+        ctx.strokeStyle = 'rgba(226,232,240,1)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, H-1);
+        ctx.lineTo(W, H-1);
+        ctx.stroke();
+
+        const pad = 6;
+        const xStep = (W - pad*2) / (data.length - 1);
+        ctx.beginPath();
+        for(let i=0;i<data.length;i++){
+          const x = pad + i*xStep;
+          const y = pad + (1-data[i]) * (H - pad*2);
+          if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle = 'rgba(220,38,38,.65)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // fill
+        ctx.lineTo(W-pad, H-pad);
+        ctx.lineTo(pad, H-pad);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(220,38,38,.08)';
+        ctx.fill();
+      }
+
+      function step(){
+        data.shift();
+        const last = data[data.length-1];
+        const next = Math.max(0.15, Math.min(0.92, last + (Math.random()-0.5)*0.12));
+        data.push(next);
+        draw();
+        requestAnimationFrame(step);
+      }
+      if(!rm) step(); else draw();
+    })();
+
+    // --------- order book ladder ---------
+    (function(){
+      const bids = document.getElementById('bids');
+      const asks = document.getElementById('asks');
+      let mid = 1.08490;
+
+      function render(){
+        const bidRows = [];
+        const askRows = [];
+        for(let i=0;i<6;i++){
+          const pBid = mid - 0.00002*(i+1) - Math.random()*0.00001;
+          const pAsk = mid + 0.00002*(i+1) + Math.random()*0.00001;
+          const v1 = 10 + Math.floor(Math.random()*90);
+          const v2 = 10 + Math.floor(Math.random()*90);
+          bidRows.push(`<div class="row"><span class="bid">${pBid.toFixed(5)}</span><span>${v1}</span></div>`);
+          askRows.push(`<div class="row"><span class="ask">${pAsk.toFixed(5)}</span><span>${v2}</span></div>`);
+        }
+        bids.innerHTML = bidRows.join('');
+        asks.innerHTML = askRows.join('');
+      }
+
+      function tick(){
+        mid += (Math.random()-0.5) * 0.00008;
+        render();
+      }
+
+      setInterval(tick, 900);
+      render();
+    })();
+
+    // --------- candlestick chart (simple) ---------
+    (function(){
+      const c = document.getElementById('chartCanvas');
+      const ctx = c.getContext('2d');
+      let W=0,H=0,DPR=Math.min(2, devicePixelRatio||1);
+      let candles = [];
+      let last = 1.0850;
+
+      function resize(){
+        const r = c.getBoundingClientRect();
+        W = Math.max(1, Math.floor(r.width));
+        H = Math.max(1, Math.floor(r.height));
+        c.width = Math.floor(W*DPR);
+        c.height = Math.floor(H*DPR);
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      new ResizeObserver(resize).observe(c);
+      resize();
+
+      function seed(){
+        candles = [];
+        last = 1.0850;
+        for(let i=0;i<48;i++) pushCandle();
+      }
+
+      function pushCandle(){
+        const o = last;
+        const delta = (Math.random()-0.5) * 0.0009;
+        const c = o + delta;
+        const hi = Math.max(o,c) + Math.random()*0.0005;
+        const lo = Math.min(o,c) - Math.random()*0.0005;
+        last = c;
+        candles.push({o,c,hi,lo});
+        if(candles.length > 60) candles.shift();
+      }
+
+      function draw(){
+        ctx.clearRect(0,0,W,H);
+        // background
+        ctx.fillStyle = 'rgba(255,255,255,.96)';
+        ctx.fillRect(0,0,W,H);
+        // grid
+        ctx.strokeStyle = 'rgba(226,232,240,1)';
+        ctx.lineWidth = 1;
+        for(let i=1;i<5;i++){
+          const y = (H/5)*i;
+          ctx.beginPath();
+          ctx.moveTo(0,y);
+          ctx.lineTo(W,y);
+          ctx.stroke();
+        }
+
+        const min = Math.min(...candles.map(x=>x.lo));
+        const max = Math.max(...candles.map(x=>x.hi));
+        const padX = 10;
+        const padY = 10;
+        const usableW = W - padX*2;
+        const usableH = H - padY*2;
+        const cw = usableW / candles.length;
+
+        function yOf(p){
+          const t = (p - min) / (max - min || 1);
+          return padY + (1 - t) * usableH;
+        }
+
+        for(let i=0;i<candles.length;i++){
+          const x = padX + i*cw + cw*0.5;
+          const w = Math.max(3, cw*0.55);
+          const cd = candles[i];
+          const up = cd.c >= cd.o;
+          const col = up ? 'rgba(16,185,129,1)' : 'rgba(220,38,38,1)';
+
+          // wick
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(x, yOf(cd.hi));
+          ctx.lineTo(x, yOf(cd.lo));
+          ctx.stroke();
+
+          // body
+          const y1 = yOf(cd.o);
+          const y2 = yOf(cd.c);
+          const top = Math.min(y1,y2);
+          const bot = Math.max(y1,y2);
+          ctx.fillStyle = up ? 'rgba(16,185,129,.22)' : 'rgba(220,38,38,.18)';
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.rect(x - w/2, top, w, Math.max(2, bot-top));
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // price line
+        const py = yOf(last);
+        ctx.strokeStyle = 'rgba(59,130,246,.55)';
+        ctx.setLineDash([4,4]);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(W, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // price label
+        ctx.fillStyle = 'rgba(31,31,31,.86)';
+        ctx.font = '12px JetBrains Mono';
+        const label = last.toFixed(5);
+        ctx.fillText(label, 12, py - 8);
+      }
+
+      function loop(){
+        if(!rm){
+          if(Math.random() < 0.12) pushCandle();
+          else {
+            // nudge last candle
+            if(candles.length){
+              const lastC = candles[candles.length-1];
+              const d = (Math.random()-0.5)*0.00025;
+              lastC.c += d;
+              last = lastC.c;
+              lastC.hi = Math.max(lastC.hi, lastC.c);
+              lastC.lo = Math.min(lastC.lo, lastC.c);
+            }
+          }
+        }
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      seed();
+      loop();
+    })();
+
+    // --------- ecosystem canvas (parallax-ish) ---------
+    (function(){
+      const c = document.getElementById('ecoCanvas');
+      const ctx = c.getContext('2d');
+      let W=0,H=0,DPR=Math.min(2, devicePixelRatio||1);
+
+      let mx=0.5,my=0.5;
+      function resize(){
+        const r = c.getBoundingClientRect();
+        W = Math.max(1, Math.floor(r.width));
+        H = Math.max(1, Math.floor(r.height));
+        c.width = Math.floor(W*DPR);
+        c.height = Math.floor(H*DPR);
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      new ResizeObserver(resize).observe(c);
+      resize();
+
+      c.addEventListener('mousemove', (e)=>{
+        const r = c.getBoundingClientRect();
+        mx = (e.clientX - r.left)/r.width;
+        my = (e.clientY - r.top)/r.height;
+      }, {passive:true});
+
+      const nodes = [
+        {id:'core', x:0.50, y:0.45, r:11, col:'red', label:'Core'},
+        {id:'trade', x:0.20, y:0.28, r:8, col:'dark', label:'Platform'},
+        {id:'liq', x:0.82, y:0.28, r:8, col:'blue', label:'Liquidity'},
+        {id:'crm', x:0.18, y:0.62, r:8, col:'dark', label:'CRM'},
+        {id:'risk', x:0.84, y:0.62, r:8, col:'dark', label:'Risk'},
+        {id:'admin', x:0.50, y:0.80, r:8, col:'dark', label:'Admin'},
+        {id:'api', x:0.50, y:0.14, r:8, col:'blue', label:'APIs'}
+      ];
+      const links = [['core','trade'],['core','liq'],['core','crm'],['core','risk'],['core','admin'],['core','api'],['liq','trade'],['crm','admin'],['risk','admin']];
+
+      let t = 0;
+      function color(col,a){
+        if(col==='red') return `rgba(220,38,38,${a})`;
+        if(col==='blue') return `rgba(59,130,246,${a})`;
+        return `rgba(31,31,31,${a})`;
+      }
+
+      function drawJet(ctx, x, y, ang, color){
+        // simple jetplane glyph (triangle nose + swept wings) drawn in canvas
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang);
+        ctx.fillStyle = color;
+        ctx.strokeStyle = 'rgba(220,38,38,.22)';
+        ctx.lineWidth = 1;
+
+        // body
+        ctx.beginPath();
+        ctx.moveTo(10, 0);      // nose
+        ctx.lineTo(-6, -3.2);
+        ctx.lineTo(-3.2, 0);
+        ctx.lineTo(-6, 3.2);
+        ctx.closePath();
+        ctx.fill();
+
+        // wings
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.lineTo(-2.6, -8);
+        ctx.lineTo(-1.0, 0);
+        ctx.lineTo(-2.6, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // tiny tail fin
+        ctx.beginPath();
+        ctx.moveTo(-3.8, 0);
+        ctx.lineTo(-8.8, -1.2);
+        ctx.lineTo(-8.0, 0);
+        ctx.lineTo(-8.8, 1.2);
+        ctx.closePath();
+        ctx.fill();
+
+        // glow
+        ctx.globalAlpha = 0.20;
+        ctx.beginPath();
+        ctx.arc(2,0,10,0,Math.PI*2);
+        ctx.fillStyle = 'rgba(220,38,38,.22)';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function draw(){
+        t += 0.012;
+        ctx.clearRect(0,0,W,H);
+
+        // soft wash
+        const g = ctx.createRadialGradient(W*0.55, H*0.25, 0, W*0.55, H*0.25, Math.max(W,H)*0.7);
+        g.addColorStop(0,'rgba(220,38,38,.06)');
+        g.addColorStop(0.6,'rgba(59,130,246,.04)');
+        g.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,W,H);
+
+        const px = (mx-0.5) * 18;
+        const py = (my-0.5) * 12;
+
+        // links
+        for(const [aId,bId] of links){
+          const a = nodes.find(n=>n.id===aId);
+          const b = nodes.find(n=>n.id===bId);
+          const ax = a.x*W + px;
+          const ay = a.y*H + py;
+          const bx = b.x*W + px;
+          const by = b.y*H + py;
+          const pulse = 0.35 + 0.25*Math.sin(t + (ax+bx)*0.004);
+          ctx.strokeStyle = `rgba(220,38,38,${0.20*pulse})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ax,ay);
+          ctx.lineTo(bx,by);
+          ctx.stroke();
+
+          const p = (0.5 + 0.5*Math.sin(t*1.8 + (ax-bx)*0.01));
+          const x = ax + (bx-ax)*p;
+          const y = ay + (by-ay)*p;
+          const ang = Math.atan2((by-ay),(bx-ax));
+          drawJet(ctx, x, y, ang, 'rgba(220,38,38,.55)');
+        }
+
+        // nodes
+        for(const n of nodes){
+          const isCore = n.id==='core';
+          const x = n.x*W + px;
+          const y = n.y*H + py + Math.sin(t + n.x*10)*0.8;
+
+          ctx.beginPath();
+          ctx.fillStyle = isCore ? 'rgba(220,38,38,.90)' : color(n.col, 0.18);
+          ctx.arc(x,y, isCore ? 12 : 9, 0, Math.PI*2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.strokeStyle = isCore ? 'rgba(220,38,38,.30)' : color(n.col, 0.18);
+          ctx.lineWidth = 2;
+          ctx.arc(x,y, isCore ? 16 : 13, 0, Math.PI*2);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(71,85,105,.88)';
+          ctx.font = '12px Inter';
+          ctx.fillText(n.label, x - (n.label.length*3), y + 28);
+        }
+
+        if(!rm) requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+
+    // --------- chaos/harmony canvases ---------
+    function setupViz(canvasId, mode){
+      const c = document.getElementById(canvasId);
+      const ctx = c.getContext('2d');
+      let W=0,H=0,DPR=Math.min(2, devicePixelRatio||1);
+
+      function resize(){
+        const r = c.getBoundingClientRect();
+        W = Math.max(1, Math.floor(r.width));
+        H = Math.max(1, Math.floor(r.height));
+        c.width = Math.floor(W*DPR);
+        c.height = Math.floor(H*DPR);
+        ctx.setTransform(DPR,0,0,DPR,0,0);
+      }
+      new ResizeObserver(resize).observe(c);
+      resize();
+
+      // boxes
+      const boxes = Array.from({length: mode==='chaos' ? 10 : 8}, (_,i)=>({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        vx: (Math.random()-.5)*(mode==='chaos'?1.0:0.35),
+        vy: (Math.random()-.5)*(mode==='chaos'?0.9:0.35),
+        w: 70 + Math.random()*50,
+        h: 34 + Math.random()*18,
+      }));
+
+      let t = 0;
+      function draw(){
+        t += 0.01;
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle = (mode==='chaos') ? 'rgba(245,245,244,1)' : 'rgba(255,255,255,1)';
+        ctx.fillRect(0,0,W,H);
+
+        // connections
+        for(let i=0;i<boxes.length;i++){
+          for(let j=i+1;j<boxes.length;j++){
+            const a = boxes[i], b = boxes[j];
+            const ax = a.x + a.w/2, ay = a.y + a.h/2;
+            const bx = b.x + b.w/2, by = b.y + b.h/2;
+            const dx = ax-bx, dy = ay-by;
+            const d = Math.sqrt(dx*dx+dy*dy);
+            if(d < 190){
+              const alpha = (1 - d/190) * (mode==='chaos' ? 0.18 : 0.22);
+              ctx.strokeStyle = mode==='chaos' ? `rgba(239,68,68,${alpha})` : `rgba(16,185,129,${alpha})`;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(ax,ay);
+              ctx.lineTo(bx,by);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // data packets → jetplanes (stylish motion)
+        function drawJetLocal(x, y, ang, fill){
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(ang);
+          ctx.fillStyle = fill;
+
+          // contrail
+          ctx.globalAlpha = 0.18;
+          ctx.beginPath();
+          ctx.moveTo(-18, 0);
+          ctx.lineTo(-6, -3);
+          ctx.lineTo(-6, 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          // body
+          ctx.beginPath();
+          ctx.moveTo(12, 0);
+          ctx.lineTo(-6, -3.2);
+          ctx.lineTo(-3.0, 0);
+          ctx.lineTo(-6, 3.2);
+          ctx.closePath();
+          ctx.fill();
+
+          // wings
+          ctx.beginPath();
+          ctx.moveTo(2, 0);
+          ctx.lineTo(-2.8, -8.0);
+          ctx.lineTo(-1.0, 0);
+          ctx.lineTo(-2.8, 8.0);
+          ctx.closePath();
+          ctx.fill();
+
+          // glow
+          ctx.globalAlpha = 0.16;
+          ctx.beginPath();
+          ctx.arc(2,0,12,0,Math.PI*2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        if(!rm){
+          const jetCount = mode==='chaos' ? 8 : 6;
+          for(let k=0;k<jetCount;k++){
+            const a = boxes[(k*2) % boxes.length];
+            const b = boxes[(k*3 + 3) % boxes.length];
+            const ax = a.x + a.w/2, ay = a.y + a.h/2;
+            const bx = b.x + b.w/2, by = b.y + b.h/2;
+            const p = 0.5 + 0.5*Math.sin(t*1.6 + k);
+            let x = ax + (bx-ax)*p;
+            let y = ay + (by-ay)*p;
+            if(mode==='chaos'){
+              x += (Math.random()-0.5)*6;
+              y += (Math.random()-0.5)*6;
+            }
+            const ang = Math.atan2((by-ay),(bx-ax));
+            const fill = (mode==='chaos') ? 'rgba(239,68,68,.62)' : 'rgba(59,130,246,.52)';
+            drawJetLocal(x, y, ang, fill);
+          }
+        }
+
+        // boxes
+        for(const b of boxes){
+          if(!rm){
+            b.x += b.vx;
+            b.y += b.vy;
+            if(b.x<0 || b.x+b.w>W) b.vx *= -1;
+            if(b.y<0 || b.y+b.h>H) b.vy *= -1;
+          }
+          ctx.fillStyle = 'rgba(255,255,255,.92)';
+          ctx.strokeStyle = mode==='chaos' ? 'rgba(239,68,68,.45)' : 'rgba(220,38,38,.22)';
+          ctx.lineWidth = 1.5;
+          roundRect(ctx, b.x, b.y, b.w, b.h, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(71,85,105,.86)';
+          ctx.font = '12px JetBrains Mono';
+          const label = mode==='chaos' ? ['MT4','CRM','Risk','Payments','Reports','KYC','Bridge','Admin','Manual'][Math.floor(Math.random()*9)] : 'Module';
+          ctx.fillText(label, b.x+10, b.y+22);
+
+          if(mode==='chaos' && Math.random()<0.02){
+            ctx.fillStyle = 'rgba(239,68,68,.95)';
+            ctx.font = '12px Inter';
+            ctx.fillText('!', b.x + b.w - 16, b.y + 18);
+          }
+          if(mode!=='chaos' && Math.random()<0.01){
+            ctx.fillStyle = 'rgba(16,185,129,.95)';
+            ctx.font = '12px Inter';
+            ctx.fillText('✓', b.x + b.w - 18, b.y + 18);
+          }
+        }
+
+        if(!rm) requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    function roundRect(ctx, x, y, w, h, r){
+      const rr = Math.min(r, w/2, h/2);
+      ctx.beginPath();
+      ctx.moveTo(x+rr, y);
+      ctx.arcTo(x+w, y, x+w, y+h, rr);
+      ctx.arcTo(x+w, y+h, x, y+h, rr);
+      ctx.arcTo(x, y+h, x, y, rr);
+      ctx.arcTo(x, y, x+w, y, rr);
+      ctx.closePath();
+    }
+
+    setupViz('chaos','chaos');
+    setupViz('harmony','harmony');
+
+    // --------- execution journey loop ---------
+    let journeyPlaying = true;
+    function toggleJourney(){ journeyPlaying = !journeyPlaying; }
+
+    (function(){
+      const fill = document.getElementById('tfill');
+      const ms = document.getElementById('journeyMs');
+      const labels = [
+        {p: 12, ms: 0, t:'Order placed'},
+        {p: 36, ms: 2, t:'Routing'},
+        {p: 58, ms: 5, t:'Price discovery'},
+        {p: 78, ms: 8, t:'Match'},
+        {p: 100, ms: 10, t:'Confirmed'}
+      ];
+      let i = 0;
+      function step(){
+        if(journeyPlaying){
+          const x = labels[i];
+          fill.style.width = x.p + '%';
+          ms.textContent = String(x.ms);
+          document.getElementById('s1').textContent = i>=0 ? 'Order packet created' : 'Placement';
+          document.getElementById('s2').textContent = i>=1 ? 'Smart route' : '—';
+          document.getElementById('s3').textContent = i>=2 ? 'Best quote selected' : '—';
+          document.getElementById('s4').textContent = i>=3 ? 'Liquidity matched' : '—';
+          document.getElementById('s5').textContent = i>=4 ? 'Position opened' : '—';
+          i = (i+1) % labels.length;
+        }
+        setTimeout(step, 820);
+      }
+      step();
+    })();
+
+    // --------- execution trigger button ---------
+    function triggerExecution(){
+      const match = document.getElementById('match');
+      match.textContent = 'ROUTING…';
+      match.style.color = 'rgba(245,158,11,1)';
+      setTimeout(()=>{
+        match.textContent = 'FILLED';
+        match.style.color = 'rgba(16,185,129,1)';
+        setTimeout(()=>{
+          match.textContent = 'OK';
+          match.style.color = 'rgba(220,38,38,1)';
+        }, 900);
+      }, 520);
+    }
+
+    // --------- typing playground ---------
+    const codeText = `// Real-time EUR/USD price feed via WebSocket\nconst ws = new WebSocket('wss://api.jetfyx.com/v1/stream');\n\nws.onmessage = (event) => {\n  const tick = JSON.parse(event.data);\n  console.log('tick', tick.symbol, tick.bid, tick.ask);\n};\n\n// Update risk rule (instantly reflected across modules)\nawait fetch('https://api.jetfyx.com/v1/risk/rules', {\n  method: 'PATCH',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ group: 'EU-STD', maxExposure: 250000 })\n});\n`;
+
+    let typingTimer = null;
+    function restartTyping(){
+      if(typingTimer) clearInterval(typingTimer);
+      const area = document.getElementById('codeArea');
+      const con = document.getElementById('console');
+      area.textContent = '';
+      con.textContent = '';
+
+      let i = 0;
+      let tickCount = 0;
+
+      function pushConsole(line){
+        con.textContent += line + "\n";
+        con.scrollTop = con.scrollHeight;
+      }
+
+      typingTimer = setInterval(()=>{
+        if(i < codeText.length){
+          area.textContent += codeText[i++];
+          // simulate console
+          if(i % 48 === 0){
+            tickCount++;
+            const bid = (1.08450 + Math.random()*0.001).toFixed(5);
+            const ask = (parseFloat(bid) + 0.00002 + Math.random()*0.00005).toFixed(5);
+            pushConsole(`[ws] tick EURUSD bid=${bid} ask=${ask}`);
+          }
+          if(i === Math.floor(codeText.length*0.68)){
+            pushConsole('[api] PATCH /risk/rules group=EU-STD maxExposure=250000');
+          }
+          if(i === codeText.length-2){
+            pushConsole('[ok] rule synced to admin + platform + reporting');
+          }
+        }else{
+          clearInterval(typingTimer);
+        }
+      }, rm ? 0 : 16);
+    }
+
+    restartTyping();
+
+    function demoMock(e){
+      e.preventDefault();
+      document.getElementById('demoStatus').textContent = 'Submitted (mock). Connect to CRM + add routing/validation.';
+      return false;
+    }
+
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
